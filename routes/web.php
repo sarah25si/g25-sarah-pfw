@@ -3,6 +3,8 @@
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\GuestController;
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -45,3 +47,7 @@ Route::get('/matakuliah/{param1}',
 
 
 Route::post('/question', [QuestionController::class, 'store'])->name('question.store');
+
+Route::get('/guest', [GuestController::class, 'index']);
+
+Route::get('/admin', [AdminController::class, 'index']);
