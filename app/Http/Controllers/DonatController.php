@@ -20,6 +20,7 @@ class DonatController extends Controller
 
     public function store(Request $request)
     {
+        dd($request->all());
         $validated = $request->validate([
             'nama_donat' => 'required|string|max:100',
             'harga'      => 'required|numeric',

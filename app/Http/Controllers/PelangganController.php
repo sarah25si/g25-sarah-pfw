@@ -29,6 +29,7 @@ class PelangganController extends Controller
      */
     public function store(Request $request)
     {
+        dd($request->all());
         // 1. Validation & Repopulate Form
         $validated = $request->validate([
             'first_name' => 'required|string|max:100',

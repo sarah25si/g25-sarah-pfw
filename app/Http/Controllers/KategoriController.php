@@ -20,6 +20,7 @@ class KategoriController extends Controller
 
     public function store(Request $request)
     {
+        dd($request->all());
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:100',
             'deskripsi'     => 'nullable|string',
