@@ -6,6 +6,9 @@ use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\DonatController;
+use App\Http\Controllers\KategoriController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -51,3 +54,9 @@ Route::post('/question', [QuestionController::class, 'store'])->name('question.s
 Route::get('/guest', [GuestController::class, 'index']);
 
 Route::get('/admin', [AdminController::class, 'index']);
+
+Route::resource('pelanggan', PelangganController::class);
+
+Route::resource('donat', DonatController::class);
+
+Route::resource('kategori', KategoriController::class);
