@@ -16,6 +16,11 @@ use App\Http\Controllers\KategoriController;
 |--------------------------------------------------------------------------
 */
 
+// Menampilkan halaman bawaan Laravel (welcome.blade.php) di root 127.0.0.1:8000
+Route::get('/', function () {
+    return view('welcome');
+});
+
 // Rute Bawaan / Contoh
 Route::get('/mahasiswa/{param1}', [MahasiswaController::class, 'show']);
 
@@ -31,10 +36,10 @@ Route::get('/matakuliah/{param1}', [MatakuliahController::class, 'show']);
 
 Route::post('/question', [QuestionController::class, 'store'])->name('question.store');
 
-// Rute Halaman Depan / Guest
+// Rute Halaman Depan / Guest (Diakses via 127.0.0.1:8000/guest)
 Route::get('/guest', [GuestController::class, 'index']);
 
-// Rute Dashboard Admin (Diberi nama 'dashboard' agar terhubung ke Sidebar)
+// Rute Dashboard Admin (Diakses via 127.0.0.1:8000/admin)
 Route::get('/admin', [AdminController::class, 'index'])->name('dashboard');
 
 // Rute Master Data Admin (Pelanggan, Donat, Kategori)
