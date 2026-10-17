@@ -99,7 +99,6 @@ class PelangganController extends Controller
         $pelanggan = Pelanggan::findOrFail($id);
         $pelanggan->delete();
 
-        return redirect()->route('pelanggan.index')
-            ->with('success', 'Data pelanggan berhasil dihapus!');
+        return redirect()->route('pelanggan.index')->with('success', 'Data pelanggan berhasil dihapus!');
     }
 }

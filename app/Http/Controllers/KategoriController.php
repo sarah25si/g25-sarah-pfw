@@ -58,7 +58,6 @@ class KategoriController extends Controller
         $kategori = Kategori::findOrFail($id);
         $kategori->delete();
 
-        return redirect()->route('kategori.index')
-            ->with('success', 'Kategori berhasil dihapus!');
+        return redirect()->route('kategori.index')->with('success', 'Data kategori berhasil dihapus!');
     }
 }

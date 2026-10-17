@@ -62,7 +62,6 @@ class DonatController extends Controller
         $donat = Donat::findOrFail($id);
         $donat->delete();
 
-        return redirect()->route('donat.index')
-            ->with('success', 'Data donat berhasil dihapus!');
+        return redirect()->route('donat.index')->with('success', 'Data donat berhasil dihapus!');
     }
 }
