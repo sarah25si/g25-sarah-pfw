@@ -9,8 +9,9 @@ class DonatController extends Controller
 {
     public function index()
     {
-        $donat = Donat::latest()->get();
-        return view('admin.donat.index', compact('donat'));
+        $data['dataDonat'] = Donat::all();
+
+        return view('admin.donat.index', $data);
     }
 
     public function create()
@@ -20,12 +21,11 @@ class DonatController extends Controller
 
     public function store(Request $request)
     {
-        dd($request->all());
         $validated = $request->validate([
             'nama_donat' => 'required|string|max:100',
-            'harga'      => 'required|numeric',
-            'stok'       => 'required|numeric',
-            'foto'       => 'nullable|string',
+            'harga' => 'required|numeric',
+            'stok' => 'required|numeric',
+            'foto' => 'nullable|string',
         ]);
 
         Donat::create($validated);
@@ -46,9 +46,9 @@ class DonatController extends Controller
 
         $validated = $request->validate([
             'nama_donat' => 'required|string|max:100',
-            'harga'      => 'required|numeric',
-            'stok'       => 'required|numeric',
-            'foto'       => 'nullable|string',
+            'harga' => 'required|numeric',
+            'stok' => 'required|numeric',
+            'foto' => 'nullable|string',
         ]);
 
         $donat->update($validated);

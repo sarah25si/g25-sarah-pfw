@@ -9,8 +9,9 @@ class KategoriController extends Controller
 {
     public function index()
     {
-        $kategori = Kategori::latest()->get();
-        return view('admin.kategori.index', compact('kategori'));
+        $data['dataKategori'] = Kategori::all();
+
+        return view('admin.kategori.index', $data);
     }
 
     public function create()
@@ -20,10 +21,9 @@ class KategoriController extends Controller
 
     public function store(Request $request)
     {
-        dd($request->all());
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:100',
-            'deskripsi'     => 'nullable|string',
+            'deskripsi' => 'nullable|string',
         ]);
 
         Kategori::create($validated);
@@ -44,7 +44,7 @@ class KategoriController extends Controller
 
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:100',
-            'deskripsi'     => 'nullable|string',
+            'deskripsi' => 'nullable|string',
         ]);
 
         $kategori->update($validated);

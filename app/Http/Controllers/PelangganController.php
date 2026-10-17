@@ -12,8 +12,9 @@ class PelangganController extends Controller
      */
     public function index()
     {
-        $pelanggan = Pelanggan::latest()->get();
-        return view('admin.pelanggan.index', compact('pelanggan'));
+        $data['dataPelanggan'] = Pelanggan::all();
+
+        return view('admin.pelanggan.index', $data);
     }
 
     /**
@@ -29,15 +30,14 @@ class PelangganController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
         // 1. Validation & Repopulate Form
         $validated = $request->validate([
             'first_name' => 'required|string|max:100',
-            'last_name'  => 'required|string|max:100',
-            'birthday'   => 'nullable|date',
-            'gender'     => 'nullable|in:Male,Female,Other',
-            'email'      => 'required|email|unique:pelanggan,email',
-            'phone'      => 'nullable|string|max:20',
+            'last_name' => 'required|string|max:100',
+            'birthday' => 'nullable|date',
+            'gender' => 'nullable|in:Male,Female,Other',
+            'email' => 'required|email|unique:pelanggan,email',
+            'phone' => 'nullable|string|max:20',
         ]);
 
         // 2. Simpan Data
@@ -76,11 +76,11 @@ class PelangganController extends Controller
         // Validation (Abaikan pengecekan email unik untuk ID pelanggan ini sendiri)
         $validated = $request->validate([
             'first_name' => 'required|string|max:100',
-            'last_name'  => 'required|string|max:100',
-            'birthday'   => 'nullable|date',
-            'gender'     => 'nullable|in:Male,Female,Other',
-            'email'      => 'required|email|unique:pelanggan,email,' . $id . ',pelanggan_id',
-            'phone'      => 'nullable|string|max:20',
+            'last_name' => 'required|string|max:100',
+            'birthday' => 'nullable|date',
+            'gender' => 'nullable|in:Male,Female,Other',
+            'email' => 'required|email|unique:pelanggan,email,' . $id . ',pelanggan_id',
+            'phone' => 'nullable|string|max:20',
         ]);
 
         // Update Data

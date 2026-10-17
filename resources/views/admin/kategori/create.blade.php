@@ -406,7 +406,7 @@
 
 
 
- 
+        <!-- END: Footer Component -->
 
     </div>
     <!-- END: Main Content Area -->
