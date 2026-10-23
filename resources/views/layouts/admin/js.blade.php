@@ -260,3 +260,14 @@
 
         });
     </script>
+
+    <script src="{{ asset('assets-admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+    <!-- ApexCharts -->
+    <script src="{{ asset('assets-admin/libs/apexcharts/apexcharts.min.js') }}"></script>
+
+    <!-- Flatpickr -->
+    <script src="{{ asset('assets-admin/libs/flatpickr/flatpickr.min.js') }}"></script>
+
+    <!-- Dashboard JS -->
+    <script src="{{ asset('assets-admin/js/dashboard.js') }}"></script>

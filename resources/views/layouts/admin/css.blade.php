@@ -1578,3 +1578,141 @@
             
         }
     </style>
+
+<style>
+        /* Background utama Sidebar */
+        .sidebar-wrapper {
+            background-color: #F18DA2 !important; /* Pink utama guest */
+        }
+
+        /* Warna teks brand, judul menu, dan link navbar */
+        .sidebar-wrapper .sidebar-brand span,
+        .sidebar-wrapper .sidebar-menu-title,
+        .sidebar-wrapper .sidebar-menu-link {
+            color: #ffffff !important;
+        }
+
+        /* Subtitle / Judul Kategori Menu (MENU, COMPONENTS, PAGES) */
+        .sidebar-wrapper .sidebar-menu-title {
+            color: #FFE5EC !important;
+            opacity: 0.8;
+        }
+
+        /* Warna menu saat di-hover atau sedang aktif */
+        .sidebar-wrapper .sidebar-menu-link:hover,
+        .sidebar-wrapper .sidebar-menu-link.active {
+            background-color: #E5728B !important; /* Pink aksen lebih tua */
+            color: #ffffff !important;
+        }
+
+        /* Warna ikon di sidebar */
+        .sidebar-wrapper .sidebar-menu-link i {
+            color: #ffffff !important;
+        }
+        /* Mengubah Banner Hijau (Stat Card 1) menjadi Pink SaDaBi */
+        .card.alert-green-card,
+        .alert-green-card {
+            background-color: #F18DA2 !important;
+        }
+
+        /* Badge "Update" di dalam banner */
+        .alert-green-badge {
+            background-color: #E5728B !important;
+            color: #ffffff !important;
+        }
+
+        /* Teks tanggal & deskripsi di dalam banner */
+        .alert-green-date,
+        .alert-green-text,
+        .alert-green-link {
+            color: #ffffff !important;
+        }
+
+        /* Tombol + Create di Topbar Header */
+        .btn-create,
+        a.btn-create,
+        button.btn-create,
+        .topbar .btn-dark,
+        a.btn[class*="btn-dark"],
+        .btn-dark {
+            background-color: #F18DA2 !important;
+            border-color: #F18DA2 !important;
+            color: #ffffff !important;
+        }
+
+        .btn-dark:hover,
+        .btn-create:hover {
+            background-color: #E5728B !important;
+            border-color: #E5728B !important;
+        }
+
+    </style>
+
+    <style>
+        /* Background utama Sidebar */
+        .sidebar-wrapper {
+            background-color: #F18DA2 !important;
+        }
+
+        /* Warna teks brand, judul menu, dan link navbar */
+        .sidebar-wrapper .sidebar-brand span,
+        .sidebar-wrapper .sidebar-menu-title,
+        .sidebar-wrapper .sidebar-menu-link {
+            color: #ffffff !important;
+        }
+
+        /* Subtitle / Judul Kategori Menu */
+        .sidebar-wrapper .sidebar-menu-title {
+            color: #FFE5EC !important;
+            opacity: 0.8;
+        }
+
+        /* Warna menu saat di-hover atau sedang aktif */
+        .sidebar-wrapper .sidebar-menu-link:hover,
+        .sidebar-wrapper .sidebar-menu-link.active {
+            background-color: #E5728B !important;
+            color: #ffffff !important;
+        }
+
+        /* Warna ikon di sidebar */
+        .sidebar-wrapper .sidebar-menu-link i {
+            color: #ffffff !important;
+        }
+
+        /* Mengubah Banner Hijau menjadi Pink SaDaBi */
+        .card.alert-green-card,
+        .alert-green-card {
+            background-color: #F18DA2 !important;
+        }
+
+        /* Badge Update di dalam banner */
+        .alert-green-badge {
+            background-color: #E5728B !important;
+            color: #ffffff !important;
+        }
+
+        /* Teks tanggal dan deskripsi di dalam banner */
+        .alert-green-date,
+        .alert-green-text,
+        .alert-green-link {
+            color: #ffffff !important;
+        }
+
+        /* Tombol Create di Topbar Header */
+        .btn-create,
+        a.btn-create,
+        button.btn-create,
+        .topbar .btn-dark,
+        a.btn[class*="btn-dark"],
+        .btn-dark {
+            background-color: #F18DA2 !important;
+            border-color: #F18DA2 !important;
+            color: #ffffff !important;
+        }
+
+        .btn-dark:hover,
+        .btn-create:hover {
+            background-color: #E5728B !important;
+            border-color: #E5728B !important;
+        }
+    </style>
