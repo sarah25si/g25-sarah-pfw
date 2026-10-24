@@ -1,7 +1,7 @@
 @extends('layouts.admin.app')
 
 @section('content')
-    {{-- Main Content --}}
+    {{-- start main content --}}
     <main class="container-fluid py-4">
 
         {{-- Page Header --}}
@@ -22,41 +22,6 @@
                 </ol>
             </nav>
         </div>
-
-        {{-- Notifikasi Sukses --}}
-        @if (session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="bi bi-check-circle me-2"></i>
-                {{ session('success') }}
-
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert"
-                    aria-label="Tutup"
-                ></button>
-            </div>
-        @endif
-
-        {{-- Notifikasi Error --}}
-        @if ($errors->any())
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <strong>Terjadi kesalahan.</strong>
-
-                <ul class="mb-0 mt-2">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert"
-                    aria-label="Tutup"
-                ></button>
-            </div>
-        @endif
 
         {{-- Tabel Donat --}}
         <section class="content-card">
@@ -212,13 +177,13 @@
                             </tr>
                         @empty
                             {{-- Data Kosong --}}
-                            <tr>
-                                <td colspan="6" class="empty-state">
-                                    <i class="bi bi-emoji-smile"></i>
+                            <tr id="empty-row">
+                                <td colspan="6" class="empty-state text-center py-4">
+                                    <i class="bi bi-emoji-smile display-6 text-muted"></i>
 
-                                    <div>Belum ada data donat.</div>
+                                    <div class="fw-semibold mt-2">Belum ada data donat.</div>
 
-                                    <div class="small mt-1">
+                                    <div class="small text-muted mt-1">
                                         Klik tombol Tambah Donat untuk memasukkan data baru.
                                     </div>
                                 </td>
@@ -235,6 +200,5 @@
 
         </section>
     </main>
-    {{-- End Main Content --}}
+    {{-- end main content --}}
 @endsection
-

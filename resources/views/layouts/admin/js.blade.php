@@ -1,284 +1,185 @@
-{{-- JAVASCRIPT: FOLDER ASSETS-ADMIN --}}
-    <script src="{{ asset('assets-admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('assets-admin/libs/apexcharts/apexcharts.min.js') }}"></script>
-    <script src="{{ asset('assets-admin/libs/flatpickr/flatpickr.min.js') }}"></script>
-    <script src="{{ asset('assets-admin/js/dashboard.js') }}"></script>
+{{-- LOAD LIBRARY (Cukup 1x di awal) --}}
+<script src="{{ asset('assets-admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('assets-admin/libs/apexcharts/apexcharts.min.js') }}"></script>
+<script src="{{ asset('assets-admin/libs/flatpickr/flatpickr.min.js') }}"></script>
+<script src="{{ asset('assets-admin/js/dashboard.js') }}"></script>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const searchInput = document.getElementById('search-pelanggan');
-            const table = document.getElementById('table-pelanggan');
-            const info = document.getElementById('customer-table-info');
-            const exportButton = document.getElementById('export-pelanggan');
+<script>
+document.addEventListener('DOMContentLoaded', function () {
 
-            function filterTable() {
-                const keyword = searchInput.value.toLowerCase().trim();
-                const rows = table.querySelectorAll('tbody tr:not(#empty-row)');
-                let visible = 0;
+    // ==========================================
+    // 1. HELPER: AMBIL BARIS TABEL VALID
+    // ==========================================
+    function getValidRows(table) {
+        return Array.from(table.querySelectorAll('tbody tr')).filter(function (row) {
+            return !row.querySelector('.empty-state') && 
+                   row.id !== 'empty-row' && 
+                   row.cells.length > 1;
+        });
+    }
 
-                rows.forEach(function (row) {
-                    const matches = row.innerText.toLowerCase().includes(keyword);
-                    row.style.display = matches ? '' : 'none';
+    // ==========================================
+    // 2. FUNGSI UTAMA: PENCARIAN TABEL
+    // ==========================================
+    function setupSearch(config) {
+        const input = document.getElementById(config.input);
+        const table = document.getElementById(config.table);
+        const info = config.info ? document.getElementById(config.info) : null;
 
-                    if (matches) visible++;
-                });
+        if (!input || !table) return;
 
-                if (info) {
-                    info.textContent = keyword
-                        ? 'Menampilkan ' + visible + ' pelanggan'
-                        : 'Total ' + rows.length + ' pelanggan';
-                }
-            }
+        const rows = getValidRows(table);
+        // Cache teks baris tabel untuk performa pencarian yang lebih cepat
+        const rowCache = rows.map(function (row) {
+            return {
+                element: row,
+                text: row.textContent.toLowerCase()
+            };
+        });
 
-            searchInput.addEventListener('input', filterTable);
+        input.addEventListener('input', function () {
+            const keyword = input.value.toLowerCase().trim();
+            let visibleCount = 0;
 
-            document.querySelectorAll('.form-hapus-pelanggan').forEach(function (form) {
-                form.addEventListener('submit', function (event) {
-                    if (!confirm('Yakin ingin menghapus data pelanggan ini?')) {
-                        event.preventDefault();
-                    }
-                });
+            rowCache.forEach(function (item) {
+                const matches = item.text.includes(keyword);
+                item.element.style.display = matches ? '' : 'none';
+                if (matches) visibleCount++;
             });
 
-            exportButton.addEventListener('click', function () {
-                const rows = Array.from(table.querySelectorAll('tr'))
-                    .filter(function (row) {
-                        return row.style.display !== 'none';
-                    });
+            if (info) {
+                if (config.type === 'donat') {
+                    info.textContent = 'Menampilkan ' + visibleCount + ' dari ' + rows.length + ' data donat';
+                } else {
+                    info.textContent = keyword 
+                        ? 'Menampilkan ' + visibleCount + ' ' + config.type
+                        : 'Total ' + rows.length + ' ' + config.type;
+                }
+            }
+        });
+    }
 
-                const csv = rows.map(function (row) {
-                    return Array.from(row.querySelectorAll('th, td'))
-                        .slice(0, 6)
-                        .map(function (cell) {
-                            const value = cell.innerText
-                                .replace(/\s+/g, ' ')
-                                .trim()
-                                .replace(/"/g, '""');
+    // ==========================================
+    // 3. FUNGSI UTAMA: EKSPOR CSV
+    // ==========================================
+    function setupExportCSV(config) {
+        const button = document.getElementById(config.button);
+        const table = document.getElementById(config.table);
 
-                            return '"' + value + '"';
-                        })
-                        .join(',');
-                }).join('\r\n');
+        if (!button || !table) return;
 
-                const blob = new Blob(
-                    ['\uFEFF' + csv],
-                    { type: 'text/csv;charset=utf-8;' }
-                );
+        button.addEventListener('click', function () {
+            const csvRows = [];
 
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
+            // Ambil Header Tabel dari <thead>
+            const headerCells = Array.from(table.querySelectorAll('thead th')).slice(0, config.columns);
+            if (headerCells.length) {
+                csvRows.push(headerCells.map(function (th) {
+                    return th.innerText.trim();
+                }));
+            }
 
-                link.href = url;
-                link.download = 'data-pelanggan.csv';
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
+            // Ambil Baris Data yang Terlihat (Tidak tersembunyi karena pencarian)
+            const visibleRows = getValidRows(table).filter(function (row) {
+                return row.style.display !== 'none';
+            });
 
+            visibleRows.forEach(function (row) {
+                const cells = Array.from(row.querySelectorAll('td')).slice(0, config.columns);
+                const rowData = cells.map(function (cell, index) {
+                    // Jika kolom merupakan gambar (misal foto donat)
+                    if (config.imageColumn === index) {
+                        const img = cell.querySelector('img');
+                        return img ? img.alt : 'Tidak ada foto';
+                    }
+                    return cell.innerText.replace(/\s+/g, ' ').trim();
+                });
+                csvRows.push(rowData);
+            });
+
+            // Format menjadi Konten CSV
+            const csvContent = '\uFEFF' + csvRows.map(function (row) {
+                return row.map(function (val) {
+                    return '"' + String(val).replace(/"/g, '""') + '"';
+                }).join(',');
+            }).join('\r\n');
+
+            // Proses Unduh File
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+
+            link.href = url;
+            link.download = config.filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(function () {
                 URL.revokeObjectURL(url);
-            });
+            }, 1000);
         });
-    </script>
+    }
 
-        <script src="{{ asset('assets-admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('assets-admin/js/dashboard.js') }}"></script>
+    // ==========================================
+    // 4. EVENT DELEGATION: KONFIRMASI HAPUS
+    // ==========================================
+    document.addEventListener('submit', function (event) {
+        const form = event.target;
+        const confirmMessages = {
+            'form-hapus-pelanggan': 'Yakin ingin menghapus data pelanggan ini?',
+            'form-hapus-kategori': 'Apakah kamu yakin ingin menghapus kategori ini?'
+        };
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const searchInput = document.getElementById('searchDonat');
-            const table = document.getElementById('table-donat');
-            const exportButton = document.getElementById('exportDonat');
-            const countLabel = document.getElementById('donatCount');
-
-            if (!searchInput || !table) return;
-
-            const rows = Array.from(table.querySelectorAll('tbody tr'));
-            const originalRows = rows.filter(row => row.cells.length > 1);
-            const totalRows = originalRows.filter(row => !row.querySelector('.empty-state')).length;
-
-            searchInput.addEventListener('input', function () {
-                const keyword = this.value.toLowerCase().trim();
-                let visibleCount = 0;
-
-                originalRows.forEach(function (row) {
-                    const isMatch = row.innerText.toLowerCase().includes(keyword);
-                    row.style.display = isMatch ? '' : 'none';
-
-                    if (isMatch) visibleCount++;
-                });
-
-                if (countLabel) {
-                    countLabel.textContent = 'Menampilkan ' + visibleCount + ' dari ' + totalRows + ' data donat';
+        for (const className in confirmMessages) {
+            if (form.classList.contains(className)) {
+                if (!confirm(confirmMessages[className])) {
+                    event.preventDefault();
                 }
-            });
-
-            if (exportButton) {
-                exportButton.addEventListener('click', function () {
-                    const visibleRows = Array.from(table.querySelectorAll('tbody tr'))
-                        .filter(row => row.style.display !== 'none' && !row.querySelector('.empty-state'));
-
-                    const headers = Array.from(table.querySelectorAll('thead th'))
-                        .slice(0, 5)
-                        .map(cell => cell.innerText.trim());
-
-                    const csvRows = [headers];
-
-                    visibleRows.forEach(function (row) {
-                        const cells = Array.from(row.querySelectorAll('td')).slice(0, 5);
-
-                        csvRows.push(cells.map(function (cell, index) {
-                            let value = cell.innerText.trim().replace(/\s+/g, ' ');
-
-                            if (index === 1) {
-                                const img = cell.querySelector('img');
-                                value = img ? img.alt : 'Tidak ada foto';
-                            }
-
-                            return '"' + value.replace(/"/g, '""') + '"';
-                        }));
-                    });
-
-                    const csvContent = '\uFEFF' + csvRows
-                        .map(row => row.map(value => {
-                            const text = String(value);
-                            return text.startsWith('"') ? text : '"' + text.replace(/"/g, '""') + '"';
-                        }).join(','))
-                        .join('\r\n');
-
-                    const blob = new Blob([csvContent], {
-                        type: 'text/csv;charset=utf-8;'
-                    });
-
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-
-                    link.href = url;
-                    link.download = 'data-donat.csv';
-                    document.body.appendChild(link);
-                    link.click();
-                    link.remove();
-
-                    URL.revokeObjectURL(url);
-                });
+                break;
             }
-        });
-    </script>
+        }
+    });
 
-     <script src="{{ asset('assets-admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('assets-admin/libs/apexcharts/apexcharts.min.js') }}"></script>
-    <script src="{{ asset('assets-admin/libs/flatpickr/flatpickr.min.js') }}"></script>
-    <script src="{{ asset('assets-admin/js/dashboard.js') }}"></script>
+    // ==========================================
+    // 5. INISIALISASI SEMUA TABEL
+    // ==========================================
+    const tableConfigurations = [
+        {
+            type: 'pelanggan',
+            input: 'search-pelanggan',
+            table: 'table-pelanggan',
+            info: 'customer-table-info',
+            button: 'export-pelanggan',
+            filename: 'data-pelanggan.csv',
+            columns: 6
+        },
+        {
+            type: 'donat',
+            input: 'searchDonat',
+            table: 'table-donat',
+            info: 'donatCount',
+            button: 'exportDonat',
+            filename: 'data-donat.csv',
+            columns: 5,
+            imageColumn: 1
+        },
+        {
+            type: 'kategori',
+            input: 'search-kategori',
+            table: 'table-kategori',
+            info: 'category-table-info',
+            button: 'export-kategori',
+            filename: 'data-kategori.csv',
+            columns: 3
+        }
+    ];
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
+    // Jalankan fungsi pencarian dan ekspor untuk tiap tabel
+    tableConfigurations.forEach(function (config) {
+        setupSearch(config);
+        setupExportCSV(config);
+    });
 
-            const searchInput = document.getElementById('search-kategori');
-            const table = document.getElementById('table-kategori');
-            const info = document.getElementById('category-table-info');
-            const exportButton = document.getElementById('export-kategori');
-
-            // PENCARIAN KATEGORI
-            function filterTable() {
-                const keyword = searchInput.value.toLowerCase().trim();
-                const rows = table.querySelectorAll('tbody tr:not(#empty-row)');
-                let visible = 0;
-
-                rows.forEach(function (row) {
-                    const matches = row.innerText.toLowerCase().includes(keyword);
-
-                    row.style.display = matches ? '' : 'none';
-
-                    if (matches) {
-                        visible++;
-                    }
-                });
-
-                if (info) {
-                    info.textContent = keyword
-                        ? 'Menampilkan ' + visible + ' kategori'
-                        : 'Total ' + rows.length + ' kategori';
-                }
-            }
-
-            searchInput.addEventListener('input', filterTable);
-
-            // KONFIRMASI HAPUS
-            document.querySelectorAll('.form-hapus-kategori').forEach(function (form) {
-                form.addEventListener('submit', function (event) {
-
-                    const confirmed = confirm(
-                        'Apakah kamu yakin ingin menghapus kategori ini?'
-                    );
-
-                    if (!confirmed) {
-                        event.preventDefault();
-                    }
-                });
-            });
-
-            // EXPORT CSV
-            exportButton.addEventListener('click', function () {
-
-                const rows = Array.from(table.querySelectorAll('tr'))
-                    .filter(function (row) {
-                        return row.style.display !== 'none';
-                    });
-
-                const csv = rows.map(function (row) {
-
-                    return Array.from(row.querySelectorAll('th, td'))
-                        .slice(0, 3)
-                        .map(function (cell) {
-
-                            const value = cell.innerText
-                                .replace(/\s+/g, ' ')
-                                .trim()
-                                .replace(/"/g, '""');
-
-                            return '"' + value + '"';
-                        })
-                        .join(',');
-
-                }).join('\r\n');
-
-                const blob = new Blob(
-                    ['\uFEFF' + csv],
-                    { type: 'text/csv;charset=utf-8;' }
-                );
-
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-
-                link.href = url;
-                link.download = 'data-kategori.csv';
-
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-
-                URL.revokeObjectURL(url);
-            });
-
-        });
-    </script>
-
-    <script src="{{ asset('assets-admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-
-    <!-- ApexCharts -->
-    <script src="{{ asset('assets-admin/libs/apexcharts/apexcharts.min.js') }}"></script>
-
-    <!-- Flatpickr -->
-    <script src="{{ asset('assets-admin/libs/flatpickr/flatpickr.min.js') }}"></script>
-
-    <!-- Dashboard JS -->
-    <script src="{{ asset('assets-admin/js/dashboard.js') }}"></script>
-
-        <script src="{{ asset('assets-admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-
-    <!-- ApexCharts -->
-    <script src="{{ asset('assets-admin/libs/apexcharts/apexcharts.min.js') }}"></script>
-
-    <!-- Flatpickr -->
-    <script src="{{ asset('assets-admin/libs/flatpickr/flatpickr.min.js') }}"></script>
-
-    <!-- Dashboard JS -->
-    <script src="{{ asset('assets-admin/js/dashboard.js') }}"></script>
+});
+</script>
