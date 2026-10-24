@@ -2,7 +2,6 @@
 
 @section('content')
         {{-- start main content --}}
-        <!-- HEADER HALAMAN -->
         <div class="page-header">
             <div>
                 <h1 class="page-title">Data Kategori</h1>
@@ -229,3 +228,5 @@
         </div>
         {{-- end main content --}}
         @endsection
+
+        

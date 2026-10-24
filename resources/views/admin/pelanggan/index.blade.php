@@ -1,8 +1,7 @@
-
 @extends('layouts.admin.app')
 
 @section('content')
-    {{-- Main Content --}}
+    {{-- start main content --}}
     <main class="container-fluid py-4">
 
         {{-- Page Header --}}
@@ -274,5 +273,5 @@
 
         </section>
     </main>
-    {{-- End Main Content --}}
+    {{-- end main content --}}
 @endsection

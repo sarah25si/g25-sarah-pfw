@@ -1,4 +1,3 @@
-
 @extends('layouts.admin.app')
 
 @section('content')
@@ -238,3 +237,4 @@
     </main>
     {{-- End Main Content --}}
 @endsection
+
