@@ -9,12 +9,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\DonatController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\UserController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-*/
 
 // Menampilkan halaman bawaan Laravel (welcome.blade.php) di root 127.0.0.1:8000
 Route::get('/', function () {
@@ -48,3 +44,5 @@ Route::prefix('admin')->group(function () {
     Route::resource('donat', DonatController::class);
     Route::resource('kategori', KategoriController::class);
 });
+
+Route::resource('user', UserController::class);
