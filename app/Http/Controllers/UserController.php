@@ -8,9 +8,7 @@ use Illuminate\Support\Facades\Hash; // Penting untuk enkripsi password
 
 class UserController extends Controller
 {
-    /**
-     * Tampilkan semua data user
-     */
+  
     public function index()
     {
         $users = User::all();
@@ -39,7 +37,7 @@ class UserController extends Controller
 
         // Tampung data input
         $data = $request->only(['name', 'email']);
-        
+
         // Enkripsi password menggunakan Hash::make()
         $data['password'] = Hash::make($request->password);
 
