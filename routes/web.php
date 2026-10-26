@@ -12,8 +12,10 @@ use App\Http\Controllers\DonatController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\UserController;
 
-Route::get('/', [GuestController::class, 'index'])->name('home');
 
+// ===== Guest (PartialView) =====
+Route::get('/', [GuestController::class, 'index'])->name('home');
+Route::get('/auth', [GuestController::class, 'login'])->name('login');
 Route::get('/register', [GuestController::class, 'register'])->name('register');
 
 // Proses form login
