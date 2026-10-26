@@ -20,9 +20,6 @@ class UserController extends Controller
         return view('admin.user.create');
     }
 
-    /**
-     * Simpan data user baru
-     */
     public function store(Request $request)
     {
         // Validasi input
