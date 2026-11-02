@@ -41,6 +41,7 @@
                         class="nav-item nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
                     <a href="{{ route('home') }}#about" class="nav-item nav-link">About</a>
                     <a href="{{ route('home') }}#product" class="nav-item nav-link">Product</a>
+                    <a href="{{ route('home') }}#pesanan" class="nav-item nav-link">Pesanan</a>
                 </div>
                 <a href="{{ route('home') }}" class="navbar-brand m-0 d-flex align-items-center">
                     <img src="{{ asset('assets-guest/img/logo-sadabi.jpeg') }}" alt="Sadabi Donuts"

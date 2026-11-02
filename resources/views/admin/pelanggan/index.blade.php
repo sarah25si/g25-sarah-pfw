@@ -162,15 +162,6 @@
                                 <td>
                                     <div class="d-flex justify-content-center gap-1">
 
-                                        {{-- Lihat Detail --}}
-                                        <a
-                                            href="{{ route('pelanggan.show', $pelanggan->pelanggan_id) }}"
-                                            class="customer-action"
-                                            title="Lihat detail"
-                                        >
-                                            <i class="bi bi-eye"></i>
-                                        </a>
-
                                         {{-- Edit Pelanggan --}}
                                         <a
                                             href="{{ route('pelanggan.edit', $pelanggan->pelanggan_id) }}"

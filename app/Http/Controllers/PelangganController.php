@@ -49,15 +49,6 @@ class PelangganController extends Controller
     }
 
     /**
-     * Tampilkan detail data pelanggan
-     */
-    public function show(string $id)
-    {
-        $pelanggan = Pelanggan::findOrFail($id);
-        return view('admin.pelanggan.show', compact('pelanggan'));
-    }
-
-    /**
      * Tampilkan form edit pelanggan
      */
     public function edit(string $id)

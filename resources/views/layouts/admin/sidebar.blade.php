@@ -1,4 +1,4 @@
-{{-- SIDEBAR: SAMA DENGAN CREATE --}}
+{{-- Sidebar Admin --}}
 <div class="sidebar-wrapper" id="sidebar">
 
     <a href="{{ route('dashboard') }}"
@@ -37,8 +37,7 @@
                     </a>
                 </li>
 
-                {{-- Tambahan Menu User --}}
-                <li class="sidebar-menu-item">
+                                <li class="sidebar-menu-item">
                     <a href="{{ route('user.index') }}"
                        class="sidebar-menu-link {{ request()->routeIs('user.*') ? 'active' : '' }}">
                         <i class="bi bi-person-badge-fill"></i>
@@ -59,6 +58,29 @@
                        class="sidebar-menu-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
                         <i class="bi bi-tags-fill"></i>
                         <span>Kategori</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="sidebar-menu-section">
+            <div class="sidebar-menu-title">Transaksi</div>
+            <ul class="sidebar-menu-list">
+
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('pesanan.index') }}"
+                       class="sidebar-menu-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
+                        <i class="bi bi-receipt"></i>
+                        <span>Pesanan</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('detail_pesanan.index') }}"
+                       class="sidebar-menu-link {{ request()->routeIs('detail_pesanan.*') ? 'active' : '' }}">
+                        <i class="bi bi-list-check"></i>
+                        <span>Detail Pesanan</span>
                     </a>
                 </li>
 
