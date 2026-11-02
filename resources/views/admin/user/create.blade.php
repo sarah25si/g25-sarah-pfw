@@ -6,7 +6,6 @@
 
     <form action="{{ route('user.store') }}" method="POST">
         @csrf
-
         <div class="form-group mb-3">
             <label for="name">Name</label>
             <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" required>

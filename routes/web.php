@@ -38,11 +38,10 @@ Route::get('/guest', [GuestController::class, 'index']);
 // Rute Dashboard Admin (Diakses via 127.0.0.1:8000/admin)
 Route::get('/admin', [AdminController::class, 'index'])->name('dashboard');
 
-// Rute Master Data Admin (Pelanggan, Donat, Kategori)
+// Rute Master Data Admin (Pelanggan, Donat, Kategori, User)
 Route::prefix('admin')->group(function () {
     Route::resource('pelanggan', PelangganController::class);
+    Route::resource('user', UserController::class);
     Route::resource('donat', DonatController::class);
     Route::resource('kategori', KategoriController::class);
 });
-
-Route::resource('user', UserController::class);
