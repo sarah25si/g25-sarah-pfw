@@ -10,18 +10,10 @@
             <p class="text-muted mb-0">Kelola data user SaDaBi Admin.</p>
         </div>
         <div>
-            <a href="{{ route('dashboard') }}" class="text-muted text-decoration-none me-2">Dashboard</a> / 
+            <a href="{{ route('dashboard') }}" class="text-muted text-decoration-none me-2">Dashboard</a> /
             <span class="text-muted">User</span>
         </div>
     </div>
-
-    {{-- Alert Success --}}
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert">
-            <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
 
     {{-- Card Tabel Data --}}
     <div class="card border-0 shadow-sm rounded-4 p-4">
