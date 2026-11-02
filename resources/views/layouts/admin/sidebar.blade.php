@@ -1,3 +1,18 @@
+<style>
+    /* Area menu: boleh menyusut & scroll di dalam sidebar (tanpa menimpa kartu profil) */
+    .sidebar-wrapper .sidebar-nav {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+    .sidebar-wrapper .sidebar-nav::-webkit-scrollbar { display: none; }
+
+    /* Menu lebih rapat supaya semua item muat di layar */
+    .sidebar-wrapper .sidebar-menu-link { padding-top: .55rem; padding-bottom: .55rem; }
+    .sidebar-wrapper .sidebar-profile { flex-shrink: 0; }
+</style>
+
 {{-- Sidebar Admin --}}
 <div class="sidebar-wrapper" id="sidebar">
 
@@ -10,7 +25,7 @@
         <span>SaDaBi Admin</span>
     </a>
 
-    <div class="flex-grow-1 overflow-y-auto">
+    <div class="sidebar-nav">
 
         <div class="sidebar-menu-section">
             <div class="sidebar-menu-title">Menu</div>
@@ -71,7 +86,7 @@
                 <li class="sidebar-menu-item">
                     <a href="{{ route('pesanan.index') }}"
                        class="sidebar-menu-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
-                        <i class="bi bi-receipt"></i>
+                        <i class="bi bi-cart-fill"></i>
                         <span>Pesanan</span>
                     </a>
                 </li>
@@ -79,7 +94,7 @@
                 <li class="sidebar-menu-item">
                     <a href="{{ route('detail_pesanan.index') }}"
                        class="sidebar-menu-link {{ request()->routeIs('detail_pesanan.*') ? 'active' : '' }}">
-                        <i class="bi bi-list-check"></i>
+                        <i class="bi bi-clipboard-check-fill"></i>
                         <span>Detail Pesanan</span>
                     </a>
                 </li>
