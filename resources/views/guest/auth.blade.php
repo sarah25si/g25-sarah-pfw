@@ -9,6 +9,16 @@
             <div class="col-lg-5 col-md-8">
                 <h1 class="section-title position-relative text-center mb-5">Login</h1>
 
+                {{-- Alert jika registrasi berhasil --}}
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+
                 {{-- Alert jika login gagal --}}
                 @if (session('error'))
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">

@@ -10,22 +10,34 @@
                 <h1 class="section-title position-relative text-center mb-5">Register</h1>
 
                 <div class="bg-light rounded p-4 p-md-5">
-                    <form action="#" method="POST" novalidate>
+                    <form action="{{ route('register.process') }}" method="POST" novalidate>
                         @csrf
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" id="name" name="name" class="form-control"
+                            <input type="text" id="name" name="name"
+                                class="form-control @error('name') is-invalid @enderror"
                                 value="{{ old('name') }}" placeholder="Name" autofocus>
+                            @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="form-group">
                             <label for="email">Email</label>
-                            <input type="email" id="email" name="email" class="form-control"
+                            <input type="email" id="email" name="email"
+                                class="form-control @error('email') is-invalid @enderror"
                                 value="{{ old('email') }}" placeholder="Email">
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="form-group">
                             <label for="password">Password</label>
-                            <input type="password" id="password" name="password" class="form-control"
+                            <input type="password" id="password" name="password"
+                                class="form-control @error('password') is-invalid @enderror"
                                 placeholder="Password">
+                            @error('password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="form-group">
                             <label for="password_confirmation">Confirm Password</label>

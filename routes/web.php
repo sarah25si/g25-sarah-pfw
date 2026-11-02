@@ -8,6 +8,7 @@ use App\Http\Controllers\GuestController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PesananController;
+use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,10 @@ Route::get('/', [GuestController::class, 'index'])->name('home');
 Route::get('/auth', [GuestController::class, 'login'])->name('login');
 Route::get('/register', [GuestController::class, 'register'])->name('register');
 Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
+Route::post('/register', [AuthController::class, 'register'])->name('register.process');
+
+// Form pertanyaan (validasi form)
+Route::post('/question', [QuestionController::class, 'store'])->name('question.store');
 
 // Alias lama: /guest diarahkan ke Home
 Route::redirect('/guest', '/');
