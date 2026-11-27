@@ -50,10 +50,24 @@
                 </a>
                 <div class="navbar-nav mr-auto py-0">
                     <a href="{{ route('home') }}#service" class="nav-item nav-link">Service</a>
-                    <a href="{{ route('login') }}"
-                        class="nav-item nav-link {{ request()->routeIs('login') ? 'active' : '' }}">Login</a>
-                    <a href="{{ route('register') }}"
-                        class="nav-item nav-link {{ request()->routeIs('register') ? 'active' : '' }}">Register</a>
+                    @auth
+                        @if (auth()->user()->isAdmin())
+                            <a href="{{ route('dashboard') }}" class="nav-item nav-link">Dashboard</a>
+                        @endif
+                        <span class="nav-item nav-link text-primary">
+                            {{ auth()->user()->name }}
+                            <span class="badge badge-secondary">{{ auth()->user()->roleLabel() }}</span>
+                        </span>
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline-flex align-items-center">
+                            @csrf
+                            <button type="submit" class="btn btn-link nav-item nav-link border-0">Logout</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}"
+                            class="nav-item nav-link {{ request()->routeIs('login') ? 'active' : '' }}">Login</a>
+                        <a href="{{ route('register') }}"
+                            class="nav-item nav-link {{ request()->routeIs('register') ? 'active' : '' }}">Register</a>
+                    @endauth
                 </div>
             </div>
         </nav>
