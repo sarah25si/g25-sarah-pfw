@@ -8,7 +8,7 @@
         <div class="page-header">
             <div>
                 <h1>Data Pesanan</h1>
-                <p>Kelola pesanan pelanggan SaDaBi Donuts.</p>
+                <p>Kelola pesanan pelanggan SaDaBi Donuts (Eloquent ORM).</p>
             </div>
 
             <nav aria-label="breadcrumb">
