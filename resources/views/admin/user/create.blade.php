@@ -23,6 +23,18 @@
         </div>
 
         <div class="form-group mb-3">
+            <label for="role">Role</label>
+            <select name="role" id="role" class="form-select @error('role') is-invalid @enderror" required>
+                <option value="">-- Pilih role --</option>
+                <option value="{{ \App\Models\User::ROLE_ADMIN }}" @selected(old('role') === \App\Models\User::ROLE_ADMIN)>Admin</option>
+                <option value="{{ \App\Models\User::ROLE_PELANGGAN }}" @selected(old('role') === \App\Models\User::ROLE_PELANGGAN)>Pelanggan</option>
+            </select>
+            @error('role')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group mb-3">
             <label for="password">Password</label>
             <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
             @error('password')

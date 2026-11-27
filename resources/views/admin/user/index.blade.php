@@ -34,6 +34,7 @@
                         <th class="py-3 text-muted fs-7">NO.</th>
                         <th class="py-3 text-muted fs-7">NAMA</th>
                         <th class="py-3 text-muted fs-7">EMAIL</th>
+                        <th class="py-3 text-muted fs-7">ROLE</th>
                         <th class="py-3 text-muted fs-7 text-center">AKSI</th>
                     </tr>
                 </thead>
@@ -43,6 +44,9 @@
                             <td>{{ $index + 1 }}</td>
                             <td class="fw-medium">{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
+                            <td>
+                                <span class="badge {{ $user->isAdmin() ? 'bg-danger' : 'bg-secondary' }}">{{ $user->roleLabel() }}</span>
+                            </td>
                             <td class="text-center">
                                 <a href="{{ route('user.edit', $user->id) }}" class="btn btn-light btn-sm text-secondary me-1">
                                     <i class="bi bi-pencil-square"></i>
@@ -58,7 +62,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center py-4 text-muted">Data user belum ada.</td>
+                            <td colspan="5" class="text-center py-4 text-muted">Data user belum ada.</td>
                         </tr>
                     @endforelse
                 </tbody>

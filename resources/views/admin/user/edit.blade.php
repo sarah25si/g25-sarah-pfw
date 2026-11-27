@@ -60,6 +60,25 @@
                     <input type="password" name="password_confirmation" id="password_confirmation"
                            class="form-control rounded-3">
                 </div>
+
+                <div class="col-md-6 mb-3">
+                    @php($akunSendiri = auth()->id() === $user->id)
+                    <label for="role" class="form-label fw-semibold">
+                        Role
+                        @if ($akunSendiri)
+                            <small class="text-muted fw-normal">(Role akun yang sedang login tidak bisa diubah)</small>
+                        @endif
+                    </label>
+                    <select name="role" id="role"
+                            class="form-select rounded-3 @error('role') is-invalid @enderror"
+                            @disabled($akunSendiri)>
+                        <option value="{{ \App\Models\User::ROLE_ADMIN }}" @selected(old('role', $user->role) === \App\Models\User::ROLE_ADMIN)>Admin</option>
+                        <option value="{{ \App\Models\User::ROLE_PELANGGAN }}" @selected(old('role', $user->role) === \App\Models\User::ROLE_PELANGGAN)>Pelanggan</option>
+                    </select>
+                    @error('role')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
             </div>
 
             {{-- Tombol Aksi --}}

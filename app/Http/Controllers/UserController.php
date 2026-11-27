@@ -27,10 +27,14 @@ class UserController extends Controller
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|confirmed|min:6', // confirmed akan mencocokkan dengan password_confirmation
+            'role'     => 'required|in:' . User::ROLE_ADMIN . ',' . User::ROLE_PELANGGAN,
+        ], [
+            'role.required' => 'Role wajib dipilih.',
+            'role.in'       => 'Role tidak valid.',
         ]);
 
         // Tampung data input
-        $data = $request->only(['name', 'email']);
+        $data = $request->only(['name', 'email', 'role']);
 
         // Enkripsi password menggunakan Hash::make()
         $data['password'] = Hash::make($request->password);
@@ -60,9 +64,16 @@ class UserController extends Controller
         $request->validate([
             'name'  => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $id,
+            // 'sometimes': akun yang sedang login tidak mengirim role (select dikunci)
+            'role'  => 'sometimes|required|in:' . User::ROLE_ADMIN . ',' . User::ROLE_PELANGGAN,
         ]);
 
         $data = $request->only(['name', 'email']);
+
+        // Role hanya boleh diubah untuk akun lain (mencegah admin menurunkan role dirinya sendiri)
+        if ($user->id !== $request->user()->id && $request->filled('role')) {
+            $data['role'] = $request->role;
+        }
 
         // Jika password diisi, enkripsi dan update password
         if ($request->filled('password')) {
