@@ -50,7 +50,10 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block py-2 mt-4">Login</button>
+                        <div class="text-right">
+                            <a href="{{ route('password.request') }}" class="text-secondary small">Lupa password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block py-2 mt-3">Login</button>
                     </form>
                     <p class="text-center mt-4 mb-0">
                         Belum punya akun? <a href="{{ route('register') }}" class="text-secondary">Register</a>

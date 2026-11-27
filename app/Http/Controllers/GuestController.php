@@ -45,6 +45,12 @@ class GuestController extends Controller
         return view('guest.auth');
     }
 
+    // Halaman Lupa Password (/forgot-password)
+    public function forgotPassword()
+    {
+        return view('guest.forgot-password');
+    }
+
     // Halaman Register (/register)
     public function register()
     {
