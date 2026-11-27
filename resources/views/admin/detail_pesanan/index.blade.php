@@ -8,7 +8,7 @@
         <div class="page-header">
             <div>
                 <h1>Detail Pesanan</h1>
-                <p>Kelola item donat pada setiap pesanan.</p>
+                <p>Kelola item donat pada setiap pesanan (Query Builder).</p>
             </div>
 
             <nav aria-label="breadcrumb">
