@@ -9,8 +9,12 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // Proses form login
-    // Username boleh diisi dengan NAMA atau EMAIL yang dipakai saat registrasi.
+    /**
+     * LOGIN
+     * Username boleh diisi NAMA atau EMAIL. Setelah berhasil, role dibaca otomatis:
+     *  - admin     -> Dashboard Admin
+     *  - pelanggan -> Halaman Home Guest
+     */
     public function login(Request $request)
     {
         $request->validate([
@@ -21,33 +25,30 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        // 1. Cek ke tabel users (cocokkan nama/email, lalu verifikasi password)
         $user = User::where('email', $request->username)
             ->orWhere('name', $request->username)
             ->get()
             ->first(fn (User $u) => Hash::check($request->password, $u->password));
 
-        if ($user) {
-            Auth::login($user);
-            $request->session()->regenerate();
-
-            // User terdaftar -> Halaman Home Guest
-            return redirect()->route('home');
+        if (! $user) {
+            return redirect()->route('login')
+                ->withInput($request->only('username'))
+                ->with('error', 'Username atau password salah!');
         }
 
-        // 2. Aturan lama (tugas awal): username dan password sama -> Dashboard Admin
-        if ($request->username === $request->password) {
-            return redirect()->route('dashboard');
-        }
+        Auth::login($user);
+        $request->session()->regenerate();
 
-        // Jika salah -> kembali ke halaman Login dengan Alert
-        return redirect()->route('login')
-            ->withInput($request->only('username'))
-            ->with('error', 'Username atau password salah!');
+        return $user->isAdmin()
+            ? redirect()->route('dashboard')
+            : redirect()->route('home');
     }
 
-    // Proses form register: simpan user baru, lalu kembali ke halaman Login
-    // (admin dapat melihat user baru di menu Data User)
+    /**
+     * REGISTER
+     * Hanya untuk pelanggan: role otomatis 'pelanggan'.
+     * Akun admin TIDAK bisa dibuat dari sini (admin pertama dibuat lewat Seeder).
+     */
     public function register(Request $request)
     {
         $validated = $request->validate([
@@ -68,9 +69,50 @@ class AuthController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'role' => User::ROLE_PELANGGAN, // role ditetapkan server, bukan dari input form
         ]);
 
         return redirect()->route('login')
             ->with('success', 'Registrasi berhasil! Silakan login.');
+    }
+
+    /**
+     * LUPA PASSWORD
+     * Reset password dengan password baru (berlaku untuk semua role).
+     */
+    public function resetPassword(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => 'required|email|exists:users,email',
+            'password' => 'required|confirmed|min:6',
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.exists' => 'Email tidak terdaftar.',
+            'password.required' => 'Password baru wajib diisi.',
+            'password.confirmed' => 'Konfirmasi password tidak sama.',
+            'password.min' => 'Password minimal 6 karakter.',
+        ]);
+
+        User::where('email', $validated['email'])
+            ->firstOrFail()
+            ->update(['password' => Hash::make($validated['password'])]);
+
+        return redirect()->route('login')
+            ->with('success', 'Password berhasil direset. Silakan login dengan password baru.');
+    }
+
+    /**
+     * LOGOUT
+     */
+    public function logout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')
+            ->with('success', 'Anda berhasil logout.');
     }
 }
