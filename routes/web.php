@@ -14,14 +14,10 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Guest (menggunakan Partial View)
+| Publik (siapa saja boleh membuka)
 |--------------------------------------------------------------------------
 */
 Route::get('/', [GuestController::class, 'index'])->name('home');
-Route::get('/auth', [GuestController::class, 'login'])->name('login');
-Route::get('/register', [GuestController::class, 'register'])->name('register');
-Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
-Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 
 // Form pertanyaan (validasi form)
 Route::post('/question', [QuestionController::class, 'store'])->name('question.store');
@@ -31,12 +27,33 @@ Route::redirect('/guest', '/');
 
 /*
 |--------------------------------------------------------------------------
-| Admin
+| Authentication — hanya untuk yang BELUM login (middleware: guest)
 |--------------------------------------------------------------------------
 */
-Route::get('/admin', [AdminController::class, 'index'])->name('dashboard');
+Route::middleware('guest')->group(function () {
+    Route::get('/auth', [GuestController::class, 'login'])->name('login');
+    Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
 
-Route::prefix('admin')->group(function () {
+    Route::get('/register', [GuestController::class, 'register'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.process');
+
+    Route::get('/forgot-password', [GuestController::class, 'forgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'resetPassword'])->name('password.reset');
+});
+
+// Logout — hanya untuk yang SUDAH login
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Admin — Authentication (auth) + Authorization (role:admin)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+
     // Master data
     Route::resource('pelanggan', PelangganController::class)->except('show');
     Route::resource('user', UserController::class)->except('show');
