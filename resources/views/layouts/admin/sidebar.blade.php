@@ -110,8 +110,8 @@
              style="width:38px;height:38px;object-fit:cover;">
 
         <div class="sidebar-profile-info">
-            <div class="sidebar-profile-name">SaDaBi Admin</div>
-            <div class="sidebar-profile-email">admin@email.com</div>
+            <div class="sidebar-profile-name">{{ auth()->user()->name }}</div>
+            <div class="sidebar-profile-email">{{ auth()->user()->roleLabel() }}</div>
         </div>
     </div>
 </div>
