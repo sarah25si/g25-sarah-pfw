@@ -55,6 +55,13 @@
                         </div>
                         <button type="submit" class="btn btn-primary btn-block py-2 mt-3">Login</button>
                     </form>
+
+                    {{-- Login dengan Google --}}
+                    <div class="text-center text-muted my-3">atau</div>
+                    <a href="{{ route('redirect.google') }}" class="btn btn-secondary w-100 btn-block">
+                        Login with Google
+                    </a>
+                    
                     <p class="text-center mt-4 mb-0">
                         Belum punya akun? <a href="{{ route('register') }}" class="text-secondary">Register</a>
                     </p>

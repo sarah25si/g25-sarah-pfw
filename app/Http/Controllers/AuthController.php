@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -28,9 +31,9 @@ class AuthController extends Controller
         $user = User::where('email', $request->username)
             ->orWhere('name', $request->username)
             ->get()
-            ->first(fn (User $u) => Hash::check($request->password, $u->password));
+            ->first(fn(User $u) => Hash::check($request->password, $u->password));
 
-        if (! $user) {
+        if (!$user) {
             return redirect()->route('login')
                 ->withInput($request->only('username'))
                 ->with('error', 'Username atau password salah!');
@@ -115,4 +118,34 @@ class AuthController extends Controller
         return redirect()->route('login')
             ->with('success', 'Anda berhasil logout.');
     }
+
+   public function redirectToGoogle()
+{
+    return Socialite::driver('google')
+        ->stateless()
+        ->with(['prompt' => 'select_account'])
+        ->redirect();
+}
+
+public function handleGoogleCallback(Request $request)
+{
+    $googleUser = Socialite::driver('google')
+        ->setHttpClient(new Client(['verify' => false])) // hanya untuk lokal
+        ->stateless()
+        ->user();
+
+    $user = User::where('email', $googleUser->email)->first();
+
+    if (! $user) {
+        return redirect()->route('login')
+            ->with('error', 'Email ' . $googleUser->email . ' tidak terdaftar');
+    }
+
+    Auth::login($user);
+    $request->session()->regenerate();
+
+    return $user->isAdmin()
+        ? redirect()->route('dashboard')
+        : redirect()->route('home');
+}
 }
