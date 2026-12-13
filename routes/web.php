@@ -25,16 +25,27 @@ Route::post('/question', [QuestionController::class, 'store'])->name('question.s
 // Alias lama: /guest diarahkan ke Home
 Route::redirect('/guest', '/');
 
-// Authentication — hanya untuk yang BELUM login (middleware: guest)
+/*
+|--------------------------------------------------------------------------
+| Authentication — hanya untuk yang BELUM login (middleware: guest)
+|--------------------------------------------------------------------------
+*/
 Route::middleware('guest')->group(function () {
     Route::get('/auth', [GuestController::class, 'login'])->name('login');
     Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
 
+    // Login dengan Google
+    Route::get('/auth/redirect-google', [AuthController::class, 'redirectToGoogle'])->name('redirect.google');
+    Route::get('/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('google.callback');
+
     Route::get('/register', [GuestController::class, 'register'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 
+    // Lupa password via link di email
     Route::get('/forgot-password', [GuestController::class, 'forgotPassword'])->name('password.request');
-    Route::post('/forgot-password', [AuthController::class, 'resetPassword'])->name('password.reset');
+    Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
 
 // Logout — hanya untuk yang SUDAH login
@@ -42,7 +53,11 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Admin — Authentication (auth) + Authorization (role:admin)
+/*
+|--------------------------------------------------------------------------
+| Admin — Authentication (auth) + Authorization (role:admin)
+|--------------------------------------------------------------------------
+*/
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('dashboard');
 
@@ -61,13 +76,3 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
         ->parameters(['detail-pesanan' => 'id'])
         ->names('detail_pesanan');
 });
-
-Route::get(
-    '/auth/redirect-google',
-    [AuthController::class, 'redirectToGoogle']
-)->name('redirect.google');
-
-Route::get(
-    '/google/callback',
-    [AuthController::class, 'handleGoogleCallback']
-)->name('google.callback');

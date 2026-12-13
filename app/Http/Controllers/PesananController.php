@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Pelanggan;
 use App\Models\Pesanan;
+use App\Notifications\PesananSelesai;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * CRUD Pesanan — menggunakan ELOQUENT ORM.
@@ -50,10 +52,32 @@ class PesananController extends Controller
 
     public function update(Request $request, string $id)
     {
-        Pesanan::findOrFail($id)->update($this->validated($request));
+        $pesanan = Pesanan::findOrFail($id);
+        $statusLama = $pesanan->status;
 
-        return redirect()->route('pesanan.index')
-            ->with('success', 'Data pesanan berhasil diperbarui!');
+        $pesanan->update($this->validated($request));
+        $pesanan->load('pelanggan'); // muat ulang (pelanggan bisa saja diganti)
+
+        $pesan = 'Data pesanan berhasil diperbarui!';
+
+        // Kondisi custom: status BERUBAH menjadi "Selesai" -> kirim email ke pelanggan
+        if ($statusLama !== 'Selesai' && $pesanan->status === 'Selesai') {
+            $email = $pesanan->pelanggan?->email;
+
+            if ($email) {
+                try {
+                    Notification::route('mail', $email)->notify(new PesananSelesai($pesanan));
+                    $pesan .= ' Email pemberitahuan sudah dikirim ke pelanggan.';
+                } catch (\Throwable $e) {
+                    report($e);
+                    $pesan .= ' Namun email pemberitahuan gagal terkirim.';
+                }
+            } else {
+                $pesan .= ' Pelanggan tidak memiliki email, sehingga email tidak dikirim.';
+            }
+        }
+
+        return redirect()->route('pesanan.index')->with('success', $pesan);
     }
 
     public function destroy(string $id)

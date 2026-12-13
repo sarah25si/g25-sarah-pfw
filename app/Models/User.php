@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Notifications\ResetPasswordLink;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -44,5 +45,14 @@ class User extends Authenticatable
     public function roleLabel(): string
     {
         return $this->isAdmin() ? 'Admin' : 'Pelanggan';
+    }
+
+    /**
+     * Email reset password (Lupa Password) memakai notifikasi buatan sendiri
+     * supaya berbahasa Indonesia. Dipanggil otomatis oleh Password::sendResetLink().
+     */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordLink($token));
     }
 }
