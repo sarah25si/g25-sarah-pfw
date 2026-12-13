@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\WelcomeUser; // Notifikasi email selamat datang
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash; // Penting untuk enkripsi password
 
@@ -40,7 +41,18 @@ class UserController extends Controller
         $data['password'] = Hash::make($request->password);
 
         // Simpan ke database
-        User::create($data);
+        $user = User::create($data);
+
+        // Kirim notifikasi ke user baru
+        // (dibungkus try/catch: kalau email gagal terkirim, user tetap tersimpan dan halaman tidak error)
+        try {
+            $user->notify(new WelcomeUser());
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()->route('user.index')
+                ->with('success', 'User berhasil ditambahkan, tetapi email selamat datang gagal terkirim.');
+        }
 
         return redirect()->route('user.index')->with('success', 'User berhasil ditambahkan');
     }
