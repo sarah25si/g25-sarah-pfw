@@ -32,6 +32,7 @@
                 <thead style="background-color: #fff0f3;">
                     <tr>
                         <th class="py-3 text-muted fs-7">NO.</th>
+                        <th class="py-3 text-muted fs-7">FOTO</th>
                         <th class="py-3 text-muted fs-7">NAMA</th>
                         <th class="py-3 text-muted fs-7">EMAIL</th>
                         <th class="py-3 text-muted fs-7">ROLE</th>
@@ -42,6 +43,10 @@
                     @forelse($users as $index => $user)
                         <tr>
                             <td>{{ $index + 1 }}</td>
+                            <td>
+                                <img src="{{ $user->fotoUrl() }}" alt="Foto {{ $user->name }}"
+                                     class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                            </td>
                             <td class="fw-medium">{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
                             <td>
@@ -62,7 +67,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center py-4 text-muted">Data user belum ada.</td>
+                            <td colspan="6" class="text-center py-4 text-muted">Data user belum ada.</td>
                         </tr>
                     @endforelse
                 </tbody>
