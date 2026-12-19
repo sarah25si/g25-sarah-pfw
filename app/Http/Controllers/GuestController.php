@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Donat;
 use App\Models\Pesanan;
 use Illuminate\Support\Facades\DB;
 
@@ -10,6 +11,12 @@ class GuestController extends Controller
     // Halaman Home (/)
     public function index()
     {
+        // Eloquent: produk donat beserta semua gambarnya (hasil upload admin)
+        $dataDonat = Donat::with('gambar')
+            ->orderByDesc('donat_id')
+            ->take(10)
+            ->get();
+
         // Eloquent: pesanan beserta pelanggannya
         $dataPesanan = Pesanan::with('pelanggan')
             ->latest('tanggal_pesan')
@@ -36,7 +43,7 @@ class GuestController extends Controller
             ->limit(10)
             ->get();
 
-        return view('guest.home', compact('dataPesanan', 'dataDetail'));
+        return view('guest.home', compact('dataDonat', 'dataPesanan', 'dataDetail'));
     }
 
     // Halaman Login (/auth)

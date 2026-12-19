@@ -258,56 +258,8 @@
             <div class="row">
                 <div class="col-12">
                     <div class="owl-carousel product-carousel">
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">$99</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="{{ asset('assets-guest/img/product-1.jpg') }}" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Donat Vanilla</h5>
-                            <a href="" class="btn btn-sm btn-secondary">Order Now</a>
-                        </div>
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">$99</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="{{ asset('assets-guest/img/product-2.jpg') }}" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Donat Vanilla</h5>
-                            <a href="" class="btn btn-sm btn-secondary">Order Now</a>
-                        </div>
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">$99</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="{{ asset('assets-guest/img/product-3.jpg') }}" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Donat Vanilla</h5>
-                            <a href="" class="btn btn-sm btn-secondary">Order Now</a>
-                        </div>
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">$99</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="{{ asset('assets-guest/img/product-4.jpg') }}" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Donat Vanilla</h5>
-                            <a href="" class="btn btn-sm btn-secondary">Order Now</a>
-                        </div>
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">$99</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="{{ asset('assets-guest/img/product-5.jpg') }}" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Donat Vanilla</h5>
-                            <a href="" class="btn btn-sm btn-secondary">Order Now</a>
-                        </div>
+                        {{-- Partial View: produk donat (gambar bisa lebih dari satu) --}}
+                        @include('guest.partials._produk')
                     </div>
                 </div>
             </div>
