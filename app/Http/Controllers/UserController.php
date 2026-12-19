@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Notifications\WelcomeUser; // Notifikasi email selamat datang
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash; // Penting untuk enkripsi password
+use Illuminate\Support\Facades\Storage; // Untuk simpan & hapus file upload
 
 class UserController extends Controller
 {
@@ -29,9 +30,14 @@ class UserController extends Controller
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|confirmed|min:6', // confirmed akan mencocokkan dengan password_confirmation
             'role'     => 'required|in:' . User::ROLE_ADMIN . ',' . User::ROLE_PELANGGAN,
+            // Upload SINGLE FILE: foto profil (opsional)
+            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ], [
             'role.required' => 'Role wajib dipilih.',
             'role.in'       => 'Role tidak valid.',
+            'profile_picture.image' => 'Foto profil harus berupa gambar.',
+            'profile_picture.mimes' => 'Foto profil harus berformat jpeg, png, jpg, gif, atau webp.',
+            'profile_picture.max'   => 'Ukuran foto profil maksimal 2 MB.',
         ]);
 
         // Tampung data input
@@ -39,6 +45,12 @@ class UserController extends Controller
 
         // Enkripsi password menggunakan Hash::make()
         $data['password'] = Hash::make($request->password);
+
+        // Simpan foto profil ke storage/app/public/profile_pictures
+        if ($request->hasFile('profile_picture')) {
+            $data['profile_picture'] = $request->file('profile_picture')
+                ->store('profile_pictures', 'public');
+        }
 
         // Simpan ke database
         $user = User::create($data);
@@ -78,6 +90,12 @@ class UserController extends Controller
             'email' => 'required|email|unique:users,email,' . $id,
             // 'sometimes': akun yang sedang login tidak mengirim role (select dikunci)
             'role'  => 'sometimes|required|in:' . User::ROLE_ADMIN . ',' . User::ROLE_PELANGGAN,
+            // Upload SINGLE FILE: foto profil (opsional)
+            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+        ], [
+            'profile_picture.image' => 'Foto profil harus berupa gambar.',
+            'profile_picture.mimes' => 'Foto profil harus berformat jpeg, png, jpg, gif, atau webp.',
+            'profile_picture.max'   => 'Ukuran foto profil maksimal 2 MB.',
         ]);
 
         $data = $request->only(['name', 'email']);
@@ -85,6 +103,20 @@ class UserController extends Controller
         // Role hanya boleh diubah untuk akun lain (mencegah admin menurunkan role dirinya sendiri)
         if ($user->id !== $request->user()->id && $request->filled('role')) {
             $data['role'] = $request->role;
+        }
+
+        // Foto profil: ganti dengan yang baru, atau hapus jika dicentang
+        if ($request->hasFile('profile_picture')) {
+            // Hapus foto lama agar tidak menumpuk di storage
+            if ($user->profile_picture) {
+                Storage::disk('public')->delete($user->profile_picture);
+            }
+
+            $data['profile_picture'] = $request->file('profile_picture')
+                ->store('profile_pictures', 'public');
+        } elseif ($request->boolean('hapus_foto') && $user->profile_picture) {
+            Storage::disk('public')->delete($user->profile_picture);
+            $data['profile_picture'] = null;
         }
 
         // Jika password diisi, enkripsi dan update password
@@ -106,6 +138,12 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
+
+        // Hapus juga file foto profilnya
+        if ($user->profile_picture) {
+            Storage::disk('public')->delete($user->profile_picture);
+        }
+
         $user->delete();
 
         return redirect()->route('user.index')->with('success', 'User berhasil dihapus');
