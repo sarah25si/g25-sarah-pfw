@@ -42,7 +42,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('donat.store') }}" method="POST">
+                    <form action="{{ route('donat.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="row">
@@ -82,15 +82,18 @@
                                 @enderror
                             </div>
 
-                            <!-- Foto / Nama File -->
-                            <div class="col-md-6 mb-3">
-                                <label for="foto" class="form-label-custom">Foto Donat (URL/Nama File)</label>
-                                <input type="text" name="foto" id="foto"
-                                    class="form-control-custom @error('foto') is-invalid-custom @enderror"
-                                    value="{{ old('foto') }}" placeholder="Contoh: donat-cokelat.jpg">
-                                @error('foto')
+                            <!-- Upload multiple file: gambar donat (boleh lebih dari satu) -->
+                            <div class="col-12 mb-3">
+                                <label for="gambar" class="form-label-custom">
+                                    Gambar Donat
+                                    <small class="text-muted">(boleh pilih lebih dari satu, maks 5 file @ 2 MB)</small>
+                                </label>
+                                <input type="file" name="gambar[]" id="gambar" multiple accept="image/*"
+                                    class="form-control-custom @error('gambar') is-invalid-custom @enderror">
+                                @error('gambar')
                                     <div class="form-feedback-custom invalid-custom">{{ $message }}</div>
                                 @enderror
+                                <div id="previewGambar" class="d-flex flex-wrap gap-2 mt-2"></div>
                             </div>
                         </div>
 
@@ -104,4 +107,19 @@
             </div>
         </div>
         {{-- end main content --}}
+
+        <script>
+            // Pratinjau semua gambar yang dipilih sebelum disimpan
+            document.getElementById('gambar').addEventListener('change', function () {
+                const wadah = document.getElementById('previewGambar');
+                wadah.innerHTML = '';
+
+                Array.from(this.files).forEach(function (file) {
+                    const img = document.createElement('img');
+                    img.src = URL.createObjectURL(file);
+                    img.style.cssText = 'width:90px;height:90px;object-fit:cover;border-radius:8px;';
+                    wadah.appendChild(img);
+                });
+            });
+        </script>
         @endsection

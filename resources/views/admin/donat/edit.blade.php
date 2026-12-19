@@ -72,7 +72,8 @@
                     <!-- Form mengarah ke route update -->
                     <form
                         action="{{ route('donat.update', $donat->donat_id) }}"
-                        method="POST">
+                        method="POST"
+                        enctype="multipart/form-data">
 
                         @csrf
                         @method('PUT')
@@ -153,43 +154,38 @@
                                 @enderror
                             </div>
 
-                            <!-- Foto Donat -->
-                            <div class="col-md-6 mb-3">
-                                <label for="foto" class="form-label-custom">
-                                    Foto Donat (URL/Nama File)
+                            <!-- Gambar donat yang sudah ada -->
+                            @if ($donat->gambar->isNotEmpty())
+                                <div class="col-12 mb-3">
+                                    <label class="form-label-custom">Gambar Saat Ini <small class="text-muted">(centang untuk menghapus)</small></label>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        @foreach ($donat->gambar as $gambar)
+                                            <div class="text-center">
+                                                <img src="{{ $gambar->url() }}" alt="Gambar {{ $donat->nama_donat }}"
+                                                    style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                                                <div class="form-check mt-1">
+                                                    <input class="form-check-input" type="checkbox" name="hapus_gambar[]"
+                                                        value="{{ $gambar->gambar_id }}" id="hapus{{ $gambar->gambar_id }}">
+                                                    <label class="form-check-label small" for="hapus{{ $gambar->gambar_id }}">Hapus</label>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+
+                            <!-- Tambah gambar baru (multiple file) -->
+                            <div class="col-12 mb-3">
+                                <label for="gambar" class="form-label-custom">
+                                    Tambah Gambar
+                                    <small class="text-muted">(boleh pilih lebih dari satu, maks 5 file @ 2 MB)</small>
                                 </label>
-
-                                <input
-                                    type="text"
-                                    name="foto"
-                                    id="foto"
-                                    class="form-control-custom @error('foto') is-invalid-custom @enderror"
-                                    value="{{ old('foto', $donat->foto) }}"
-                                    placeholder="Contoh: donat-cokelat.jpg">
-
-                                @error('foto')
-                                    <div class="form-feedback-custom invalid-custom">
-                                        {{ $message }}
-                                    </div>
+                                <input type="file" name="gambar[]" id="gambar" multiple accept="image/*"
+                                    class="form-control-custom @error('gambar') is-invalid-custom @enderror">
+                                @error('gambar')
+                                    <div class="form-feedback-custom invalid-custom">{{ $message }}</div>
                                 @enderror
-
-                                <!-- Preview foto saat ini jika berupa URL -->
-                                @if ($donat->foto)
-                                    <div id="fotoPreviewContainer">
-                                        <img
-                                            src="{{ $donat->foto }}"
-                                            alt="Foto {{ $donat->nama_donat }}"
-                                            class="donat-preview"
-                                            id="fotoPreview"
-                                            onerror="this.style.display='none'; document.getElementById('fotoPreviewError').style.display='block';">
-
-                                        <div
-                                            id="fotoPreviewError"
-                                            class="donat-preview-placeholder">
-                                            Foto tidak dapat ditampilkan sebagai URL langsung.
-                                        </div>
-                                    </div>
-                                @endif
+                                <div id="previewGambar" class="d-flex flex-wrap gap-2 mt-2"></div>
                             </div>
 
                         </div>
@@ -215,4 +211,19 @@
 
     </div>
     {{-- end main content --}}
+
+    <script>
+        // Pratinjau gambar baru yang dipilih sebelum disimpan
+        document.getElementById('gambar').addEventListener('change', function () {
+            const wadah = document.getElementById('previewGambar');
+            wadah.innerHTML = '';
+
+            Array.from(this.files).forEach(function (file) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.style.cssText = 'width:90px;height:90px;object-fit:cover;border-radius:8px;';
+                wadah.appendChild(img);
+            });
+        });
+    </script>
     @endsection

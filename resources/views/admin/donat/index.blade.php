@@ -86,9 +86,9 @@
 
                                 {{-- Foto Donat --}}
                                 <td>
-                                    @if ($donat->foto)
+                                    @if ($donat->gambarUtamaUrl())
                                         <img
-                                            src="{{ $donat->foto }}"
+                                            src="{{ $donat->gambarUtamaUrl() }}"
                                             alt="{{ $donat->nama_donat }}"
                                             class="donat-photo"
                                             loading="lazy"
@@ -105,6 +105,10 @@
                                         <div class="donat-photo-placeholder">
                                             <i class="bi bi-image"></i>
                                         </div>
+                                    @endif
+
+                                    @if ($donat->gambar->count() > 1)
+                                        <small class="text-muted d-block">{{ $donat->gambar->count() }} gambar</small>
                                     @endif
                                 </td>
 
