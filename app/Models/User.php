@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable; // Instruksi langkah 3: import Notifiable
 
-#[Fillable(['name', 'email', 'password', 'role'])]
+#[Fillable(['name', 'email', 'password', 'role', 'profile_picture'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -45,6 +45,16 @@ class User extends Authenticatable
     public function roleLabel(): string
     {
         return $this->isAdmin() ? 'Admin' : 'Pelanggan';
+    }
+
+    /**
+     * URL foto profil. Jika belum upload, dipakai foto bawaan.
+     */
+    public function fotoUrl(): string
+    {
+        return $this->profile_picture
+            ? asset('storage/' . $this->profile_picture)
+            : asset('assets-admin/images/profil-admin.jpeg');
     }
 
     /**
