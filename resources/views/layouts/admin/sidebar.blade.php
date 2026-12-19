@@ -104,7 +104,7 @@
     </div>
 
     <div class="sidebar-profile">
-        <img src="{{ asset('assets-admin/images/profil-admin.jpeg') }}"
+        <img src="{{ auth()->user()->fotoUrl() }}"
              alt="Administrator"
              class="rounded-circle"
              style="width:38px;height:38px;object-fit:cover;">

@@ -98,7 +98,7 @@
         <div class="dropdown ms-2">
           <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
             aria-expanded="false" id="profile-dropdown">
-            <img src="{{ asset('assets-admin/images/profil-admin.jpeg') }}" alt="Profile" class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;">
+            <img src="{{ auth()->user()->fotoUrl() }}" alt="Profile" class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;">
             <span class="navbar-profile-name d-none d-md-inline">Welcome {{ auth()->user()->name }}
               <small class="badge bg-secondary ms-1">{{ auth()->user()->roleLabel() }}</small></span>
             <i class="bi bi-chevron-down navbar-profile-caret"></i>
