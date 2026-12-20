@@ -4,7 +4,7 @@
 <div class="container">
     <h2>Tambah User Baru</h2>
 
-    <form action="{{ route('user.store') }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('user.store') }}" method="POST">
         @csrf
         <div class="form-group mb-3">
             <label for="name">Name</label>
@@ -30,16 +30,6 @@
                 <option value="{{ \App\Models\User::ROLE_PELANGGAN }}" @selected(old('role') === \App\Models\User::ROLE_PELANGGAN)>Pelanggan</option>
             </select>
             @error('role')
-                <div class="invalid-feedback">{{ $message }}</div>
-            @enderror
-        </div>
-
-        {{-- Upload single file: foto profil --}}
-        <div class="form-group mb-3">
-            <label for="profile_picture">Foto Profil <small class="text-muted">(opsional, maks 2 MB)</small></label>
-            <input type="file" name="profile_picture" id="profile_picture" accept="image/*"
-                   class="form-control @error('profile_picture') is-invalid @enderror">
-            @error('profile_picture')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
         </div>

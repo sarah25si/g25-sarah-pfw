@@ -54,10 +54,13 @@
                         @if (auth()->user()->isAdmin())
                             <a href="{{ route('dashboard') }}" class="nav-item nav-link">Dashboard</a>
                         @endif
-                        <span class="nav-item nav-link text-primary">
+                        <a href="{{ route('profile.edit') }}"
+                            class="nav-item nav-link d-flex align-items-center {{ request()->routeIs('profile.*') ? 'active' : 'text-primary' }}">
+                            <img src="{{ auth()->user()->fotoUrl() }}" alt="Foto profil"
+                                class="rounded-circle mr-2" style="width: 30px; height: 30px; object-fit: cover;">
                             {{ auth()->user()->name }}
-                            <span class="badge badge-secondary">{{ auth()->user()->roleLabel() }}</span>
-                        </span>
+                            <span class="badge badge-secondary ml-1">{{ auth()->user()->roleLabel() }}</span>
+                        </a>
                         <form action="{{ route('logout') }}" method="POST" class="d-inline-flex align-items-center">
                             @csrf
                             <button type="submit" class="btn btn-link nav-item nav-link border-0">Logout</button>

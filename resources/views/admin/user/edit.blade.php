@@ -18,7 +18,7 @@
 
     {{-- Card Form Edit --}}
     <div class="card border-0 shadow-sm rounded-4 p-4">
-        <form action="{{ route('user.update', $user->id) }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('user.update', $user->id) }}" method="POST">
             @csrf
             @method('PUT')
 
@@ -80,29 +80,6 @@
                     @enderror
                 </div>
 
-                {{-- Upload single file: foto profil --}}
-                <div class="col-md-6 mb-3">
-                    <label for="profile_picture" class="form-label fw-semibold">
-                        Foto Profil <small class="text-muted fw-normal">(kosongkan jika tidak diganti, maks 2 MB)</small>
-                    </label>
-
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <img src="{{ $user->fotoUrl() }}" alt="Foto {{ $user->name }}" id="previewFoto"
-                             class="rounded-circle border" style="width: 72px; height: 72px; object-fit: cover;">
-                        <input type="file" name="profile_picture" id="profile_picture" accept="image/*"
-                               class="form-control rounded-3 @error('profile_picture') is-invalid @enderror">
-                    </div>
-                    @error('profile_picture')
-                        <div class="text-danger small">{{ $message }}</div>
-                    @enderror
-
-                    @if ($user->profile_picture)
-                        <div class="form-check mt-2">
-                            <input class="form-check-input" type="checkbox" name="hapus_foto" id="hapus_foto" value="1">
-                            <label class="form-check-label small" for="hapus_foto">Hapus foto profil saat ini</label>
-                        </div>
-                    @endif
-                </div>
             </div>
 
             {{-- Tombol Aksi --}}
@@ -118,12 +95,4 @@
     </div>
 
 </div>
-<script>
-    // Pratinjau foto sebelum disimpan
-    document.getElementById('profile_picture').addEventListener('change', function () {
-        if (this.files && this.files[0]) {
-            document.getElementById('previewFoto').src = URL.createObjectURL(this.files[0]);
-        }
-    });
-</script>
 @endsection
