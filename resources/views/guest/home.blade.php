@@ -407,4 +407,19 @@
         </div>
     </div>
     <!-- Testimonial End -->
+@push('scripts')
+<script>
+    // Galeri (Isotope) ditata saat halaman siap, sebelum semua gambar selesai dimuat,
+    // sehingga tingginya bisa terhitung terlalu pendek dan section di bawahnya menimpanya.
+    // Hitung ulang layout setelah semua gambar selesai dimuat.
+    $(window).on('load', function () {
+        $('.portfolio-container').isotope('layout');
+    });
+
+    $('.portfolio-container img').on('load', function () {
+        $('.portfolio-container').isotope('layout');
+    });
+</script>
+@endpush
+
 @endsection

@@ -17,7 +17,7 @@
                 @enderror
 
                 <div class="bg-light rounded p-4 p-md-5">
-                    <p class="text-muted mb-4">Perbarui foto profil Anda (Single File Upload).</p>
+                    <p class="text-muted mb-4">Perbarui foto profil Anda</p>
 
                     <div class="row align-items-center">
                         {{-- Foto saat ini + identitas --}}
